@@ -1,18 +1,546 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage{style}
 
-\title{Dummy Title}
-\author{Alex}
+\documentclass[10pt,aspectratio=169]{beamer}
 
+%------------------------------------------------
+% Theme
+%------------------------------------------------
+\usetheme{default}
+
+%------------------------------------------------
+% Packages
+%------------------------------------------------
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{shadows}
+\usepackage[round,authoryear]{natbib}
+\bibliographystyle{plainnat}
+
+%------------------------------------------------
+% ETH-inspired colours
+%------------------------------------------------
+\definecolor{ETHRed}{RGB}{190,20,30}
+\definecolor{ETHBlack}{RGB}{30,30,30}
+\definecolor{ETHGrey}{RGB}{110,110,110}
+\definecolor{ETHBlue}{RGB}{0,98,255}
+
+\setbeamercolor{normal text}{
+    fg=ETHBlack,
+    bg=white
+}
+
+\setbeamercolor{frametitle}{
+    fg=ETHBlack,
+    bg=white
+}
+
+\setbeamercolor{structure}{
+    fg=ETHRed
+}
+
+\setbeamercolor{title}{
+    fg=ETHBlack
+}
+
+\setbeamercolor{itemize item}{
+    fg=ETHRed
+}
+
+\setbeamercolor{enumerate item}{
+    fg=ETHRed
+}
+
+%------------------------------------------------
+% Logo
+% Save the official logo as eth_logo.pdf
+%------------------------------------------------
+\newcommand{\ETHLogo}{
+    \includegraphics[height=0.45cm]{eth-logo-pos.eps}
+}
+
+%------------------------------------------------
+% Header
+%------------------------------------------------
+\setbeamertemplate{headline}{
+    \begin{beamercolorbox}[wd=\paperwidth,
+        ht=0.65cm,dp=0.1cm]{normal text}
+        \hspace{0.55cm}
+        \ETHLogo
+    \end{beamercolorbox}
+}
+
+%------------------------------------------------
+% Frame title
+%------------------------------------------------
+\setbeamertemplate{frametitle}{
+    \vspace{0.15cm}
+    \insertframetitle
+    \par
+    \vspace{0.1cm}
+    {\color{ETHRed}\rule{\textwidth}{0.6pt}}
+}
+
+%------------------------------------------------
+% Footer
+%------------------------------------------------
+\setbeamertemplate{footline}{
+    \hspace{0.55cm}
+    \color{ETHGrey}
+    \footnotesize
+    Rules for Biologically Inspired Adaptive Network Design
+    \hfill
+    \insertframenumber/\inserttotalframenumber
+    \hspace{0.55cm}
+    \vspace{0.25cm}
+}
+
+%------------------------------------------------
+% Presentation information
+%------------------------------------------------
+\title{Rules for Biologically Inspired Adaptive Network Design}
+\subtitle{Self-organisation, efficiency and resilience}
+\author{Alexandru Oprea}
+\institute{From Traffic Modeling to Smart Cities and Digital Democracies\\ETH Zürich}
+\date{14 December 2026}
 
 \begin{document}
 
-\maketitle
+%------------------------------------------------
+% Title slide
+%------------------------------------------------
+{
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
 
-\section{Main definitions}
+\begin{frame}[plain]
+    \centering
+
+    \vspace{0.2cm}
+
+    {\resizebox{!}{1.8cm}{\ETHLogo}}
+
+    \vspace{0.5cm}
+
+    {\usebeamerfont{title}
+        \color{ETHBlack}
+        \inserttitle\footnote{\citet{teroRulesBiologicallyInspired2010}}\par}
+
+    \vspace{0.4cm}
+
+    {\large\color{ETHGrey}\insertsubtitle\par}
+
+    \vspace{0.5cm}
+
+    \insertauthor\\
+    \vspace{0.5cm}
+    \insertinstitute
+
+    \vfill
+
+    \insertdate
+
+    \vspace{0.5cm}
+\end{frame}
+}
 
 
-\bibliographystyle{plainnat}
-\bibliography{ref}
+%------------------------------------------------
+% Meet Jerry!
+%------------------------------------------------
+\begin{frame}[plain]
+
+    \vspace{0.5cm}
+
+    \begin{center}
+
+        {\Huge\bfseries Let's meet Jerry!}
+
+        \vspace{0.3cm}
+
+        {\large\color{ETHGrey}
+            A first encounter with \textit{Physarum polycephalum}}
+
+        \vspace{1.8cm}
+
+        % Clickable YouTube link
+        \setbeamercolor{button}{
+            bg=ETHRed,
+            fg=white
+        }
+
+        {
+            \setbeamertemplate{button}{%
+                \tikz[baseline=(btn.base)]{
+                    \node[
+                        inner xsep=18pt,
+                        inner ysep=11pt,
+                        rounded corners=8pt,
+                        draw=ETHRed!85,
+                        line width=0.8pt,
+                        fill=ETHRed,
+                        text=white,
+                        font=\large\bfseries,
+                        drop shadow={opacity=0.18, shadow xshift=1pt, shadow yshift=-1pt}
+                    ] (btn) {\insertbuttontext};
+                }%
+            }
+
+            \href{https://youtu.be/3V3CMD_9xXs?si=aoto46-rWNMm2jzN&t=871}{
+                \beamerbutton{
+                    \Large
+                    \(\blacktriangleright\)
+                    \quad See the network in action
+                }
+            }
+        }
+
+        \vspace{1.5cm}
+        {\small\color{ETHGrey}
+            Source: \cite{thethoughtemporiumMyPetEldritch2025}
+        }
+    \end{center}
+
+\end{frame}
+
+
+%------------------------------------------------
+\begin{frame}{Outline}
+    \tableofcontents
+\end{frame}
+
+
+%================================================
+\section{Motivation and Background}
+%================================================
+\begin{frame}{The Scientific Puzzle}
+
+    \begin{center}
+        \Large
+        Can we build computational systems that are
+        \alert{transparent, decentralised and privacy-aware}?
+    \end{center}
+
+    \vspace{0.1cm}
+
+    \begin{columns}[T,onlytextwidth]
+
+        % Centralised approach
+        \begin{column}{0.47\textwidth}
+            \begin{block}{Centralised computation}
+                \begin{itemize}
+                    \item Data collected and aggregated centrally.
+                    \item Decisions made by a central algorithm.
+                    \item Potentially difficult to inspect and audit.
+                    \item Concentration of sensitive information.
+                \end{itemize}
+            \end{block}
+        \end{column}
+
+        % Decentralised approach
+        \begin{column}{0.47\textwidth}
+            \begin{block}{Decentralised computation}
+                \begin{itemize}
+                    \item Local interactions between components.
+                    \item No central controller required.
+                    \item Global behaviour emerges from local rules.
+                    \item Potential to reduce centralised data collection.
+                \end{itemize}
+            \end{block}
+        \end{column}
+
+    \end{columns}
+
+\end{frame}
+
+\begin{frame}[plain]
+    \centering
+    \vfill
+
+    {\usebeamerfont{title}
+        \color{ETHBlack}
+        \Large\bfseries
+        Can nature provide a blueprint for\\\vspace{3mm} a different
+        computational paradigm?
+    }
+
+    \vfill
+\end{frame}
+
+\begin{frame}{Physarum polycephalum}
+
+    \begin{columns}[T,onlytextwidth]
+
+        \begin{column}{0.55\textwidth}
+
+            \textbf{An unconventional network designer}
+
+            \vspace{0.2cm}
+
+            \begin{itemize}
+                \item A single-celled, multinucleate organism.
+                \item Explores its environment in search of food.
+                \item Connects food sources through a network
+                      of tubular structures.
+                \item Reinforces frequently used connections
+                      and eliminates less useful ones.
+            \end{itemize}
+
+            \vspace{0.4cm}
+            \begin{block}{Key observation}
+                Efficient network structures can emerge without
+                centralised control or a central coordinating system.
+            \end{block}
+
+        \end{column}
+
+        \begin{column}{0.42\textwidth}
+
+            \centering
+
+
+            \includegraphics[width=\textwidth]
+            {Physarum_polycephalum_plasmodium.jpg}
+
+            \vspace{0.2cm}
+
+            {\footnotesize
+                \textit{Physarum polycephalum (\cite{frankenstoenUkrayinskaPlazmodiySlizovika2011})}
+            }
+
+        \end{column}
+
+    \end{columns}
+
+\end{frame}
+
+
+
+%================================================
+\section{Experimental Setup}
+%================================================
+
+\begin{frame}{Experimental Design}
+
+    \begin{columns}[T,onlytextwidth]
+
+        % LEFT: Always visible
+        \begin{column}{0.42\textwidth}
+
+            \textbf{Experimental procedure}
+
+            \vspace{0.2cm}
+
+            \begin{enumerate}
+                \setlength{\itemsep}{0.12cm}
+                \setlength{\parskip}{0pt}
+
+                \item \textbf{Recreate the geography}
+
+                      Tokyo region reproduced in an experimental arena.
+
+                \item \textbf{Place food sources}
+
+                      36 locations representing cities.
+
+                \item \textbf{Introduce Physarum}
+
+                      Plasmodium placed at Tokyo.
+
+                \item \textbf{Observe network formation}
+
+                      Tubes connect the food sources.
+            \end{enumerate}
+
+        \end{column}
+
+        % RIGHT: Experimental images
+        \begin{column}{0.5\textwidth}
+
+            \centering
+
+            \begin{overprint}
+                \onslide<1>
+                \makebox[\textwidth][c]{%
+                    \includegraphics[width=\textwidth,height=0.59\textheight,keepaspectratio]{fig1_experiment_1.png}}
+
+                \onslide<2>
+                \makebox[\textwidth][c]{%
+                    \includegraphics[width=\textwidth,height=0.59\textheight,keepaspectratio]{fig1_experiment_2.png}}
+
+                \onslide<3>
+                \makebox[\textwidth][c]{%
+                    \includegraphics[width=\textwidth,height=0.59\textheight,keepaspectratio]{fig1_experiment_3.png}}
+
+                \onslide<4>
+                \makebox[\textwidth][c]{%
+                    \includegraphics[width=\textwidth,height=0.59\textheight,keepaspectratio]{fig1_experiment_4.png}}
+
+                \onslide<5>
+                \makebox[\textwidth][c]{%
+                    \includegraphics[width=\textwidth,height=0.59\textheight,keepaspectratio]{fig1_experiment_5.png}}
+
+                \onslide<6>
+                \makebox[\textwidth][c]{%
+                    \includegraphics[width=\textwidth,height=0.59\textheight,keepaspectratio]{fig1_experiment_6.png}}
+
+                \onslide<7>
+                \makebox[\textwidth][c]{%
+                    \includegraphics[width=\textwidth,height=0.59\textheight,keepaspectratio]{fig2_experiment.png}}
+            \end{overprint}
+
+            \vspace{0.12cm}
+
+            \begin{overlayarea}{\textwidth}{0.35cm}
+                \centering
+                \only<1-6>{
+                    {\scriptsize\color{ETHGrey}
+                            Network formation over time.
+                            \cite[Fig. 1]{teroRulesBiologicallyInspired2010}
+                        }
+                }
+                \only<7>{
+                    {\scriptsize\color{ETHGrey}
+                            Imposing geographical constraints.
+                            \cite[Fig. 2B]{teroRulesBiologicallyInspired2010}
+                        }
+                }
+            \end{overlayarea}
+
+
+
+            \begin{overlayarea}{\textwidth}{0.8cm}
+                \only<7>{
+                    {\footnotesize\color{ETHGrey}
+                            \textbf{Growth is restricted by light avoidance.}
+                        }
+                }
+            \end{overlayarea}
+
+        \end{column}
+
+    \end{columns}
+
+\end{frame}
+
+
+\begin{frame}{From Biological Networks to Urban Infrastructure}
+
+    \begin{columns}[T,onlytextwidth]
+
+        \begin{column}{0.495\textwidth}
+            \centering
+            \includegraphics[
+                width=\textwidth,
+                height=0.36\textheight,
+                keepaspectratio
+            ]{fig2_networks_1.png}
+
+            \vspace{0.04cm}
+            {\small\textbf{Physarum}}
+        \end{column}
+
+        \begin{column}{0.495\textwidth}
+            \centering
+            \includegraphics[
+                width=\textwidth,
+                height=0.36\textheight,
+                keepaspectratio
+            ]{fig2_networks_2.png}
+
+            \vspace{0.04cm}
+            {\small\textbf{Tokyo railway}}
+        \end{column}
+
+    \end{columns}
+
+    \vspace{0.12cm}
+
+    \begin{columns}[T,onlytextwidth]
+
+        \begin{column}{0.495\textwidth}
+            \centering
+            \includegraphics[
+                width=\textwidth,
+                height=0.36\textheight,
+                keepaspectratio
+            ]{fig2_networks_3.png}
+
+            \vspace{0.04cm}
+            {\small\textbf{Minimum spanning tree}}
+        \end{column}
+
+        \begin{column}{0.495\textwidth}
+            \centering
+            \includegraphics[
+                width=\textwidth,
+                height=0.36\textheight,
+                keepaspectratio
+            ]{fig2_networks_4.png}
+
+            \vspace{0.04cm}
+            {\small\textbf{MST with extra links}}
+        \end{column}
+
+    \end{columns}
+
+    \vfill
+    {\scriptsize\color{ETHGrey}
+        Source: Tero et al. (2010), Fig. 2.
+    }
+
+\end{frame}
+
+
+%================================================
+\section{Mathematical Model}
+%================================================
+
+\begin{frame}{Network Representation}
+\end{frame}
+
+\begin{frame}{Flow Dynamics}
+\end{frame}
+
+\begin{frame}{Adaptive Network Dynamics}
+\end{frame}
+
+
+%================================================
+\section{Results}
+%================================================
+
+\begin{frame}{Experimental Results}
+\end{frame}
+
+\begin{frame}{Comparison with the Tokyo Railway Network}
+\end{frame}
+
+\begin{frame}{Parameter Sensitivity and Network Architecture}
+\end{frame}
+
+
+%================================================
+\section{Critical Evaluation}
+%================================================
+
+\begin{frame}{Strengths and Limitations}
+\end{frame}
+
+\begin{frame}{Implications and Further Questions}
+\end{frame}
+
+
+%================================================
+\section{Conclusions}
+%================================================
+
+\begin{frame}{Take-Home Messages}
+\end{frame}
+
+\begin{frame}[allowframebreaks]{References}
+    \small
+    \bibliography{ref}
+\end{frame}
 
 \end{document}
